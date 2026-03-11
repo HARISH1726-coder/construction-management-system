@@ -42,4 +42,4 @@ def create_app(config_class=Config):
     app.register_blueprint(owner_bp, url_prefix='/owner')
 
     return app
-
+#this is comment
