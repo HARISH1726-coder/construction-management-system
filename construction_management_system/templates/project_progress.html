@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('owner.dashboard') }}" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2>Progress for <em>{{ project.project_name }}</em></h2>
+        <p>Overall Status: <strong>{{ project.status }}</strong></p>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <h4>Task Overview</h4>
+        <div class="progress mb-3" style="height: 25px;">
+            {% set total = tasks|length %}
+            {% set completed = tasks|selectattr('status', 'equalto', 'Completed')|list|length %}
+            {% set percent = (completed / total * 100)|round|int if total > 0 else 0 %}
+            <div class="progress-bar bg-success" role="progressbar" style="width: {{ percent }}%;"
+                aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100">{{ percent }}% Completed</div>
+        </div>
+        <ul class="list-group">
+            {% for task in tasks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ task.task_name }}
+                <span
+                    class="badge {% if task.status == 'Completed' %}bg-success{% elif task.status == 'In Progress' %}bg-primary{% else %}bg-secondary{% endif %} rounded-pill">{{
+                    task.status }}</span>
+            </li>
+            {% endfor %}
+            {% if not tasks %}
+            <li class="list-group-item text-muted">No tasks defined for this project.</li>
+            {% endif %}
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h4 class="mb-3">Daily Updates & Images</h4>
+        {% for update in updates %}
+        <div class="card mb-3 shadow-sm border-0">
+            <div class="row g-0">
+                {% if update.image %}
+                <div class="col-md-4">
+                    <img src="{{ url_for('static', filename='images/uploads/' + update.image) }}"
+                        class="img-fluid rounded-start h-100 object-fit-cover" alt="Construction Update">
+                </div>
+                {% endif %}
+                <div class="col-md-{{ '8' if update.image else '12' }} bg-light">
+                    <div class="card-body">
+                        <h6 class="text-primary mb-2">{{ update.date.strftime('%B %d, %Y - %H:%M') }}</h6>
+                        <p class="card-text">{{ update.description }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% if not updates %}
+        <div class="alert alert-secondary">No daily updates have been posted yet.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

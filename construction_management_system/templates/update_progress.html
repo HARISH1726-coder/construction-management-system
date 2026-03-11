@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('contractor.dashboard') }}" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2>Progress Updates for <em>{{ project.project_name }}</em></h2>
+    </div>
+    <div class="col-md-4 text-end">
+        <button type="button" class="btn btn-info" data-bs-toggle="collapse" data-bs-target="#addUpdateForm">
+            + New Update
+        </button>
+    </div>
+</div>
+
+<div class="collapse mb-4" id="addUpdateForm">
+    <div class="card shadow-sm border-info">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">Post Daily Update</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="description" class="form-label">Update Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="image" class="form-label">Upload Image (Optional)</label>
+                        <input class="form-control" type="file" id="image" name="image" accept="image/*">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="project_status" class="form-label">Overall Project Status</label>
+                        <select class="form-select" id="project_status" name="project_status">
+                            <option value="Planning" {% if project.status=='Planning' %}selected{% endif %}>Planning
+                            </option>
+                            <option value="In Progress" {% if project.status=='In Progress' %}selected{% endif %}>In
+                                Progress</option>
+                            <option value="On Hold" {% if project.status=='On Hold' %}selected{% endif %}>On Hold
+                            </option>
+                            <option value="Completed" {% if project.status=='Completed' %}selected{% endif %}>Completed
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-info mt-2 text-white">Post Update</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        {% for update in updates %}
+        <div class="card mb-3 shadow-sm">
+            <div class="row g-0">
+                {% if update.image %}
+                <div class="col-md-4">
+                    <img src="{{ url_for('static', filename='images/uploads/' + update.image) }}"
+                        class="img-fluid rounded-start h-100 object-fit-cover" alt="Update Image">
+                </div>
+                {% endif %}
+                <div class="col-md-{{ '8' if update.image else '12' }}">
+                    <div class="card-body">
+                        <h6 class="text-muted mb-2">{{ update.date.strftime('%Y-%m-%d %H:%M') }}</h6>
+                        <p class="card-text">{{ update.description }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% if not updates %}
+        <div class="alert alert-light text-center border">
+            No updates posted yet.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

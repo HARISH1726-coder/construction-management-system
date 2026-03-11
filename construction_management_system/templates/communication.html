@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('owner.dashboard') }}" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-primary">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">Contractor Contact Info</h4>
+            </div>
+            <div class="card-body text-center">
+                {% if project.contractor %}
+                <h5 class="card-title mt-3">{{ project.contractor.name }}</h5>
+                <p class="text-muted">Assigned Contractor</p>
+                <hr>
+                <p class="card-text mb-4">
+                    <strong>Email:</strong> <a href="mailto:{{ project.contractor.email }}">{{ project.contractor.email
+                        }}</a>
+                </p>
+                <a href="mailto:{{ project.contractor.email }}?subject=Regarding Project: {{ project.project_name }}"
+                    class="btn btn-primary btn-lg w-100">Send Email to Contractor</a>
+                {% else %}
+                <div class="alert alert-warning mt-3">
+                    No contractor has been assigned to this project yet. Please contact the administrator.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

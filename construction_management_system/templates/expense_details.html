@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('owner.dashboard') }}" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2>Expense Details for <em>{{ project.project_name }}</em></h2>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-warning">
+                    <tr>
+                        <th>Material Description</th>
+                        <th>Quantity</th>
+                        <th>Date Recorded</th>
+                        <th class="text-end">Cost ($)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for material in materials %}
+                    <tr>
+                        <td>{{ material.material_name }}</td>
+                        <td>{{ material.quantity }}</td>
+                        <td>{{ material.date_added.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="text-end">{{ "%.2f"|format(material.cost) }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% if not materials %}
+                    <tr>
+                        <td colspan="4" class="text-center">No materials or expenses have been recorded yet.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+                {% if materials %}
+                <tfoot>
+                    <tr class="table-active">
+                        <td colspan="3" class="text-end">
+                            <h5><strong>Total Estimated Expenses:</strong></h5>
+                        </td>
+                        <td class="text-end">
+                            <h5 class="text-danger"><strong>${{ "%.2f"|format(total_cost) }}</strong></h5>
+                        </td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="mb-4">House Owner Dashboard</h2>
+        <p class="lead">Your Construction Projects:</p>
+    </div>
+</div>
+
+<div class="row">
+    {% for project in projects %}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100 border-primary">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">{{ project.project_name }}</h5>
+                <span
+                    class="badge {% if project.status == 'Completed' %}bg-success{% elif project.status == 'In Progress' %}bg-info text-dark{% else %}bg-secondary{% endif %}">{{
+                    project.status }}</span>
+            </div>
+            <div class="card-body">
+                <p><strong>Contractor:</strong> {{ project.contractor.name if project.contractor else 'Not Assigned' }}
+                </p>
+                <p><strong>Start Date:</strong> {{ project.start_date }}</p>
+
+                <div class="d-grid gap-2 d-md-block mt-3">
+                    <a href="{{ url_for('owner.project_progress', project_id=project.id) }}"
+                        class="btn btn-outline-info btn-sm mb-1">View Progress</a>
+                    <a href="{{ url_for('owner.expense_details', project_id=project.id) }}"
+                        class="btn btn-outline-warning btn-sm mb-1">Expense Report</a>
+                    <a href="{{ url_for('owner.communication', project_id=project.id) }}"
+                        class="btn btn-outline-primary btn-sm mb-1">Contact Contractor</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    {% if not projects %}
+    <div class="col-12">
+        <div class="alert alert-info">You currently have no projects registered under your name. Please contact the
+            administrator.</div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
